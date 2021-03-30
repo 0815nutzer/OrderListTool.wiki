@@ -18,6 +18,7 @@ Um zu beurteilen, ob dieses Werkzeug dem Anwender von Nutzen ist, sollten folgen
 * Hat man sich schon mal folgende Frage gestellt: „Bauteil xy habe ich doch schon mal verwendet, wo hatte ich das nur bestellt?“
 * Ich möchte nicht jedes Mal wieder die Bestellnummern von Bauteilen suchen, die ich sehr häufig verwende!
 * Hat man sich beim Löten der Platine schon mal die Frage gestellt: „Welche Bestellnummer hatte doch gleich dieses Bauteil?“
+
 Wenn man mind. eine der zuvor genannten Fragen mit „Ja“ beantworten kann, dann könnte dieses Werkzeug eine Hilfe sein.
 
 ### Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?
@@ -33,6 +34,7 @@ Für die Funktionsweise des Programms werden folgende Eigenschaften aus der Stü
 * „Package“: Gehäuse bzw. Footprint des Bauteils. Bsp.:
   * 0603
   * SOIC8
+
 Auf Basis dieser drei Angaben des Stücklistenbauteils wird nun versucht, aus einer Liste mit bekannten Bestellnummern alle passenden Einträge zu finden, welche zu dem Stücklistenbauteil passen. Wird in der Liste mit den Bestellnummern mehr als ein Eintrag gefunden, so kann der Anwender nachher zwischen diesen auswählen.
 Um die Auswahl möglichst weit einzuschränken, können dem Bauteil im Schaltplan weitere Informationen hinzugefügt werden. Dazu wird die „Value“-Eigenschaft entsprechend erweitert (für Details siehe Doku).
 Damit die Bestellnummern jedoch richtig zugeordnet werden können, müssen auch die Bestellnummern Informationen über das entsprechende, zu dieser Bestellnummer gehörende Bauteil, enthalten. Dies wird durch entsprechend formatierte Listen erreicht.
@@ -40,10 +42,10 @@ Damit die Bestellnummern jedoch richtig zugeordnet werden können, müssen auch 
 ### Allgemeine Hinweise zur Notation
 Viele der in der Dokumentation verwendeten Schlüsselwörter sind veränderbar. In Summe gibt es vier Python-Dateien („definitions.py“, „settings.py“, „setup.py“, „language.py“), welche die definierten Schlüsselwörter enthalten. Der Anwender hat auf diesem Weg die Möglichkeit, diese bei Bedarf anzupassen.
 Die Dateien haben folgende Bedeutung:
-* definitions.py : Allgemeine Definitionen, wie bspw. für das Parsen der Dateien usw. Normalerweise sollten hier keine Anpassungen vorgenommen werden/notwendig sein.
-* settings.py : Hier werden grundlegende Einstellungen bezüglich des CAD-Systems, aus welchem die Stückliste exportiert wurde, getroffen.
-* setup.py : Hier werden Einstellungen vorgenommen, welche die GUI und die zu erstellenden Bestelllisten betreffen.
-* language.py : Enthält die den Nutzer angezeigten Strings in der entsprechenden Sprache
+* definitions.py: Allgemeine Definitionen, wie bspw. für das Parsen der Dateien usw. Normalerweise sollten hier keine Anpassungen vorgenommen werden bzw. notwendig sein.
+* settings.py: Hier werden grundlegende Einstellungen bezüglich des CAD-Systems, aus welchem die Stückliste exportiert wurde, getroffen.
+* setup.py: Hier werden Einstellungen vorgenommen, welche die GUI und die zu erstellenden Bestelllisten betreffen.
+* language.py: Enthält die den Nutzer angezeigten Strings in der entsprechenden Sprache
 Im Verlauf der Dokumentation werden die Schlüsselwörter immer durch Angabe der Datei, gefolgt vom durch „/“ getrennten Variablennamen, gefolgt vom Standardwert in eckigen Klammern, referenziert.
 Die Angabe „definitions.py/DBKW_COMMENT“ [„#“] bedeutet demzufolge, dass das Schlüsselwort in der Variable „DBKW_COMMENT“ in der Datei „definitions.py“ definiert ist und standardmäßig den Wert „#“ trägt.
 Im Rahmen der Dokumentation werden für das Bestelllistenwerkzeug die Bezeichnungen „(Bestelllisten)Werkzeug“, „Bestelllistengenerator“ und „Programm“ synonym verwendet, je nachdem, welche Bezeichnung im jeweiligen Fall passender erscheint.
