@@ -46,6 +46,7 @@ Die Dateien haben folgende Bedeutung:
 * settings.py: Hier werden grundlegende Einstellungen bezüglich des CAD-Systems, aus welchem die Stückliste exportiert wurde, getroffen.
 * setup.py: Hier werden Einstellungen vorgenommen, welche die GUI und die zu erstellenden Bestelllisten betreffen.
 * language.py: Enthält die den Nutzer angezeigten Strings in der entsprechenden Sprache
+
 Im Verlauf der Dokumentation werden die Schlüsselwörter immer durch Angabe der Datei, gefolgt vom durch „/“ getrennten Variablennamen, gefolgt vom Standardwert in eckigen Klammern, referenziert.
 Die Angabe „definitions.py/DBKW_COMMENT“ [„#“] bedeutet demzufolge, dass das Schlüsselwort in der Variable „DBKW_COMMENT“ in der Datei „definitions.py“ definiert ist und standardmäßig den Wert „#“ trägt.
 Im Rahmen der Dokumentation werden für das Bestelllistenwerkzeug die Bezeichnungen „(Bestelllisten)Werkzeug“, „Bestelllistengenerator“ und „Programm“ synonym verwendet, je nachdem, welche Bezeichnung im jeweiligen Fall passender erscheint.
