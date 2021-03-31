@@ -22,8 +22,8 @@
   * [Bestellnummernübersicht][3_5]
 
 [1]:#Allgemeines-zu-dem-Werkzeug
-[1_1]:#Was-ist-Sinn-und-Zweck-dieses-Werkzeugs?
-[1_2]:#Wie-erfolgt-die-Zuordnung-der-Bestellnummern-zu-den-Bauteilen-im-Schaltplan?
+[1_1]:#Was-ist-Sinn-und-Zweck-dieses-Werkzeugs
+[1_2]:#Wie-erfolgt-die-Zuordnung-der-Bestellnummern-zu-den-Bauteilen-im-Schaltplan
 [1_3]:#Allgemeine-Hinweise-zur-Notation
 [2]:#Aufbau-der-Bestellnummerndatei
 [2_1]:#Bedingung-an-den-Dateinamen
@@ -42,6 +42,8 @@
 [3_4]:#zusätzliche-Attribute
 [3_5]:#Bestellnummernübersicht
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ## Allgemeines zu dem Werkzeug
 
 ### Was ist Sinn und Zweck dieses Werkzeugs?
@@ -54,6 +56,8 @@ Um zu beurteilen, ob dieses Werkzeug dem Anwender von Nutzen ist, sollten folgen
 * Hat man sich beim Löten der Platine schon mal die Frage gestellt: „Welche Bestellnummer hatte doch gleich dieses Bauteil?“
 
 Wenn man mind. eine der zuvor genannten Fragen mit „Ja“ beantworten kann, dann könnte dieses Werkzeug eine Hilfe sein.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?
 Aus dem Schaltplan wird eine Stückliste im csv-Format exportiert. Für die CAD-Systeme „KiCAD“ und „EAGLE“ sind entsprechende BOM_Skripte enthalten, für andere CAD-Systeme sind diese (selbst) zu entwickeln.
@@ -73,6 +77,8 @@ Auf Basis dieser drei Angaben des Stücklistenbauteils wird nun versucht, aus ei
 Um die Auswahl möglichst weit einzuschränken, können dem Bauteil im Schaltplan weitere Informationen hinzugefügt werden. Dazu wird die „Value“-Eigenschaft entsprechend erweitert (für Details siehe Doku).
 Damit die Bestellnummern jedoch richtig zugeordnet werden können, müssen auch die Bestellnummern Informationen über das entsprechende, zu dieser Bestellnummer gehörende Bauteil, enthalten. Dies wird durch entsprechend formatierte Listen erreicht.
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ### Allgemeine Hinweise zur Notation
 Viele der in der Dokumentation verwendeten Schlüsselwörter sind veränderbar. In Summe gibt es vier Python-Dateien (`definitions.py`, `settings.py`, `setup.py`, `language.py`), welche die definierten Schlüsselwörter enthalten. Der Anwender hat auf diesem Weg die Möglichkeit, diese bei Bedarf anzupassen.
 Die Dateien haben folgende Bedeutung:
@@ -86,6 +92,7 @@ Die Angabe `definitions.py/DBKW_COMMENT [„#“]` bedeutet demzufolge, dass das
 Im Rahmen der Dokumentation werden für das Bestelllistenwerkzeug die Bezeichnungen „(Bestelllisten)Werkzeug“, „Bestelllistengenerator“ und „Programm“ synonym verwendet, je nachdem, welche Bezeichnung im jeweiligen Fall passender erscheint.
 
 [nach oben](#deutschsprachige-dokumentation)
+
 ## Aufbau der Bestellnummerndatei
 
 ### Bedingung an den Dateinamen
@@ -93,6 +100,8 @@ Damit eine Textdatei als Liste mit Bestellnummern vom Bestelllisten-Werkzeug erk
 Um die Datei überhaupt für die Auswertung zu berücksichtigen, muss sie das Schlüsselwort `definitions.py/DBKW_DATABASEFILE [„partlist“]` im Dateinamen enthalten. Alle Dateien, die dieses Schlüsselwort enthalten, werden vom Programm berücksichtigt, alle anderen nicht.
 Die zweite Bedingung ist ein zweites Schlüsselwort, welches im Dateinamen enthalten sein kann (aber nicht muss!). In der Datei `setup.py` kann der Anwender verschiedene Kategorien von Bauteilen definieren, wie bspw. Widerstände, Kondensatoren usw. Für jede Kategorie gibt es ein Schlüsselwort (Variable `setup.py/<Kategorie>/keyword_database_file`), welches die Zugehörigkeit der Textdatei zu der jeweiligen Kategorie kennzeichnet. Für die Bauteilkategorie `Widerstände` lautet dieses Schlüsselwort standardmäßig `resistor`. Eine Textdatei mit Bestellnummern, welche bspw. den Dateinamen `partlist_resistor_0603.txt` trägt, würde also der Bauteilkategorie Widerstände zugeordnet.
 Enthält eine Textdatei keines der für die Kategorien definierten Schlüsselwörter, so wird diese automatisch der Kategorie `Others` zugeordnet.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Grundstruktur
 Innerhalb der Textdatei gibt es zwei Bereiche. Einerseits den Definitionsbereich, in dem die Bauteileigenschaften allgemeingültig definiert werden und andererseits den eigentlichen Listenbereich.
@@ -104,6 +113,8 @@ Der Listenbereich dient letztendlich der Definition von Bauteilen (diese Bauteil
 Die Beschreibung der (Datenbank)Bauteile erfolgt anhand der im Definitionsbereich definierten Eigenschaften.
 Für den Listenbereich gibt es zwei zwei mögliche Eintragungen. Entweder, es wird einer Eigenschaft ein konkreter Wert zugewiesen, der für alle nachfolgenden Teile gilt (Gruppierung) oder es wird ein Teil definiert.
 Ob es sich um eine Zuweisung einer Eigenschaft oder die Definition eines Bauteils handelt, hängt vom gewählten Trennzeichen ab. Die Verwendung von `definitions.py/DBKW_SEPARATOR_PROPERTY [„:“]` kennzeichnet eine Eigenschaftszuweisung, das Trennzeichen `definitions.py/DBKW_SEPARATOR_ELEMENT [„;“]` hingegen bedeutet eine Teiledefinition. Beabsichtigt der Nutzer die Anpassung der Zeichen, so hat er dafür Sorge zu tragen, dass die beiden Trennzeichen unterscheidbar sind!
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Der Definitionsbereich
 Im Definitionsbereich werden die Eigenschaften der (Datenbank)Bauteile innerhalb der Textdatei erstmals allgemein definiert. Nur Eigenschaften, welche innerhalb dieses Definitionsbereiches stehen, dürfen im späteren Verlauf der Textdatei genutzt werden, andernfalls kommt es zu einer Fehlermeldung.
@@ -172,6 +183,8 @@ Ein Beispiel:
 Wird dem Widerstand im Schaltplan der Wert `1k8` zugeordnet, so sucht das Programm nach allen Widerständen, welche max. 10% Toleranz aufweisen und mind. 0.125W Verlustleistung abhalten. Ein Bauteilwert von `1k8/1%/0.5W` hingegen würde nur Widerstände erlauben, welche mind. 0.5W Verlustleistung bei maximal 1% Toleranz erlauben.
 Zusammenfassend lässt sich festhalten: Das Symbol einer Eigenschaft definiert jene Zeichenkette, nach welcher der Bauteilwert durchsucht wird, um den entspr. Standardwert der Eigenschaft anzupassen.
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ### Der Listenbereich
 Im Listenbereich werden die Bauteile der Datenbank definiert. Wie bereits erwähnt, gibt es zwei Mögliche Arten von Einträgen. Dem Hinterlegen von Eigenschaften mit konkreten Werten, die für alle nachfolgende Teiledefinitionen gelten, sowie eben jene Teiledefinitionen.
 Durch die Trennung von Eigenschaft und Teiledefinition lassen sich so Bauteile gruppieren, sodass nicht jeder Eintrag alle Eigenschaften enthalten muss. Ein Beispiel aus einer Teiledatei für kondensatoren soll der Veranschaulichung dienen:
@@ -215,6 +228,8 @@ VOLTAGE:50
 Die Eigenschaften, welche durch eine Teiledefinition beeinflusst werden, wurden im Definitionsbereich in der letzten Zeile definiert!
 Durch dieses kurze Beispiel werden in Summe 5 Kondensatoren unterschiedl. Spannungsfestigkeit und Kapazität definiert, ohne das dabei bestimmte Eigenschaften wie. bspw. der Lieferant, in jeder Teiledefinition enthalten sein musste.
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ### Mehrere Bestellnummern für ein Stücklistenbauteil
 Gelegentlich kann es notwendig sein, dass zu einem Teil im Schaltplan bzw. der Stückliste mehrere Komponenten bestellt werden müssen. Darunter fallen bspw. Steckverbinder, wo oftmals das Gegenstück zum Platinenbauteil benötigt wird oder aber Komponenten, zu denen zusätzlich Montagematerial benötigt wird, wie es bspw. bei an Gehäuse befestigten Komponenten der Fall sein kann.
 In einem Solchen Fall enthält die Zeile der Teildefinition alle notwendigen Bestellnummern, die mit Hilfe des Trennzeichens `definitions.py/DBKW_SEPARATOR_ORDNUM [„&“]` verknüpft werden.
@@ -222,6 +237,8 @@ Als Beispiel hierfür diene eine Stecker-Buchse-Kombination:
 ```
 PSS_254_8G;PSS 254/8G & PSK 254/8W;Stecker & Buchse
 ```
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Mehr als eine Textdatei pro Bauteilkategorie
 Grundsätzlich können (je Bauteilkategorie) beliebig viele Dateien angelegt werden. Die Zuordnung zur entsprechenden Bauteilkategorie erfolgt anhand der Schlüsselwörter im Dateinamen (siehe oben). D.h. es könnte bspw. eine Datei `partlist_capacitor_cerco.txt` mit ausschließlich Keramikkondensatoren und eine Datei `partlist_capacitor_tantal.txt` mit ausschließlich Tantalkondensatoren geben, wenn dies dem Nutzer sinnvoll erscheint.
@@ -233,8 +250,11 @@ In Datei `partlist_capacitor_1.txt` werden die Eigenschaften `Prop1`, `Prop2` un
 Ein Zusammenfassen der Eigenschaften über Bauteilkategorien hinweg geschieht nicht. D.h. die Angaben im Definitionsbereich einer Kondensator-Datei `partlist_capacitor_cerco.txt` haben keinen Einfluss auf die Eigenschaften bspw. der Widerstände.
 
 [nach oben](#deutschsprachige-dokumentation)
+
 ## Die Stücklistendatei und die Abhängigkeit vom CAD-System
 Die Stücklistendatei (BOM) dient als Schnittstelle zwischen dem CAD-System, mit welchem der Schaltplan erstellt wurde und dem Bestelllistengenerator. Die Stückliste ist im csv-Format bereitzustellen.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Aufbau der Stücklistendatei
 Für das Programm sind zwei Bereiche der Stückliste entscheidend:
@@ -256,6 +276,8 @@ An dieser Stelle ein Beispiel, welches aus einem KiCAD-Schaltplan mit Hilfe des 
 ```
 Die Trennzeichen der csv-Datei sind ebenfalls in Variablen definiert. Das Trennzeichen `definitions.py/BOMKW_DELIMITER [„;“]` dient der Trennung der Spalten, wohingegen das Trennzeichen `definitions.py/BOMKW_SEPARATOR_ELEMENT [„,“]` zur Trennung mehrerer Referenzen innerhalb der Referenzspalte (siehe erste Zeile: `J101,J103`) dient.
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ### Auflösen der Abhängigkeit vom CAD-System
 Die Namen der Eigenschaften sind üblicherweise abhängig vom verwendeten CAD-System. In KiCAD bspw. wird die Gehäuseeigenschaft „Footprint“ genannt, wohingegen EAGLE den Namen „Package“ verwendet. Auf der anderen Seite nutzt KiCAD „Ref“ für die Referenzeigenschaft (=Bauteilname im Schaltplan), EAGLE stattdessen „Part“.
 Innerhalb des Programms müssen jedoch einheitliche Namen verwendet werden. Um diesen Konflikt aufzulösen, muss das verwendete CAD-System in der Datei `settings.py` konfiguriert werden. In der Datei `settings.py` befindet sich eine Liste `SYSTEMS`, in welcher die einzelnen CAD-Systeme definiert werden. Jedes der Systeme bekommt einen eigenen Eintrag. Die Systeme KiCAD und EAGLE sind hier standardmäßig eingepflegt und können als Vorlage verwendet werden.
@@ -269,8 +291,12 @@ Ein Beispiel soll dies verdeutlichen:
 |value      |value    |value    |
 |package    |footprint|package  |
 
+[nach oben](#deutschsprachige-dokumentation)
+
 #### Wichtige Anmerkung:
 Die Variable `settings.py/BOMKW_REG_PROPERTIES []` sollte leer bleiben! Die Eintragung der Eigenschaftsnamen muss unter dem jeweiligen CAD-System erfolgen! Die bereits definierten Systeme für KiCAD und EAGLE sollten das verdeutlichen.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Symbole denen keine Bestellnummer zugeordnet werden soll
 Es kann vorkommen, dass ein Schaltplan bzw. die Stückliste „Bauteile“ enthält, denen keine Bestellnummer zugeordnet werden kann oder soll. Darunter fallen bspw. Testpins für Oszilloskope (KiCAD-Symbol `TP`) oder Befestigungslöcher in der Platine (KiCAD-Symbol `H`).
@@ -278,13 +304,18 @@ Um diese Elemente von vornherein auszuschließen, können bestimmte Bauteilbezei
 In `settings.py/REF_SYM_IGNORE []` können Bezeichner hinzugefügt werden, die unabhängig vom CAD-System ignoriert werden sollen. Unter `settings.py/<CAD-Name>/REF_SYM_IGNORE []` können dann die CAD-System abhängigen Bezeichner eingetragen werden. Für die Systemdefinition von KiCAD bspw. finden sich hier die zuvor erwähnten Bezeichner `H` und `TP`.
 
 [nach oben](#deutschsprachige-dokumentation)
+
 ## Anpassung der Benutzeroberfläche
 Die Datei `setup.py` dient der Anpassung der Benutzeroberfläche. Hier kann der Anwender Anpassungen vornehmen, um das Programm in geringem Maße an seine Anforderungen anzupassen.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Standardverzeichnisse
 Unter `setup.py/DEFAULT_DIRECTORY [„“]` kann der Anwender den Ordnerpfad zu seinen Listen mit den Bestellnummern angeben. Somit muss nicht erst nach jedem Programmstart der Ordner mit den Listen gewählt werden, da dies üblicherweise immer der gleiche sein wird.
 In die Variable `setup.py/DEFAULT_FILE [„“]` kann ein Dateipfad auf eine csv-Datei eingetragen werden. Diese Möglichkeit wurde hauptsächlich während der Programmerstellung genutzt, kann durch den Anwender aber dahingehend umgewidmet werden, um bspw. editierte Bestellnummerndateien auf Verarbeitbarkeit zu prüfen.
 Mit der Variable `setup.py/LANGUAGE [„de“]` kann die Sprache der Benutzeroberfläche festgelegt werden. Deutsch und Englisch sind vorhanden, weiter Sprachen können unter `languages.py` hinzugefügt werden.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Bauteilkategorien
 Die Variable `setup.py/PTI` enthält eine Liste aller Bauteilkategorien, die der Anwender unterscheiden möchte. Durch Hinzufügen/Entfernen von Einträgen in diese/aus dieser Liste kann der Anwender die Bauteilkategorisierung feingliedriger/grobgliedriger gestalten.
@@ -297,6 +328,8 @@ Die Definition einer Bauteilkategorie benötigt folgende Informationen:
 
 Neben den so definierten Kategorien gibt es eine weitere, automatisch angelegte Kategorie `Others`. Dieser Kategorie werden alle Stücklistenbauteile bzw. Bestelllistendateien zugeordnet, welche nicht zu einer vom Anwender definierten Bauteilkategorie passen.
 Für jede Bauteilkategorie werden unter `requested_properties` die für diese Kategorie erforderlichen Eigenschaften eingetragen. Die für die automatisch generierte Kategorie `Others` erforderlichen Eigenschaften sind in `setup.py/PTI_REQ_PROPERTIES [[„value“, „ordNum“, „package“, „distributor“]]` definiert. Diese Eigenschaften sind das Minimum, welche auch für alle anderen Kategorien erforderlich ist. Andernfalls ist eine Zuordnung Stücklistenbauteil (`value`, `package`) ↔ Bestellnummer/Lieferant (`ordNum`, `distributor`) nicht möglich. Sollte in einer vom Anwender definierten Bauteilkategorie eine der unter `setup.py/PTI_REQ_PROPERTIES` definierten Eigenschaften fehlen, kommt es zu einer Fehlermeldung.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Lieferanten und deren lieferantenabhängige Bestellliste
 Die Variable `setup.py/DOC` ist eine Liste von Lieferanten, für die eine Formatierungsanweisung für die Erstellung der lieferantenspezifischen Bestellliste hinterlegt ist.
@@ -319,10 +352,14 @@ Stücklistenname_lieferant.txt
 ```
 und wird im Ordner der Stückliste abgelegt. Vorhandene Dateien werden überschrieben!
 
+[nach oben](#deutschsprachige-dokumentation)
+
 ### zusätzliche Attribute
 In der Bedienoberfläche wir jedem Stücklistenbauteil das entsprechende Teil aus den Bestellnummerdateien gegenübergestellt. Allerdings muss es nicht zwingend erforderlich sein, alle Teile aus der Stückliste zu bestellen, da bspw. auch Restbestände vorhanden sein können.
 Um dies abzubilden, können in `setup.py/GUI_ITEM_ATTRIBUTES [{„ignore“:False}]` weitere Attribute hinzugefügt und mit einem Wahr/Falsch-Wert vorbelegt werden. Auf der Benutzeroberfläche tauchen die Attribute je nach Vorbelegung als (un)markiert Checkboxen auf. Verändert der Nutzer eine der Checkboxen innerhalb einer Zeile, sodass diese im Vergleich zum Vorbelegungswert abweicht, wir der entsprechende Eintrag beim Erstellen der Bestelllisten ignoriert.
 Standardmäßig enthält das Dict das Attribute `ignore` mit der Vorbelegung False. `ignore` in diesem Sinne bedeutet, dass das Bauteil von der Beschaffung ausgeschlossen werden soll, da entweder Restbestände vorhanden sind, das Teil bereits vorhanden ist bzw. wiederverwendet werden soll o.Ä. Die Vorbelegung ist `False`, was bedeutet, dass grundsätzlich ersteinmal keines der Stücklistenteile von der Beschaffung ausgeschlossen wird. Ändert der Anwender den Wert durch einen Klick auf die Checkbox, sodass dieser von der Vorbelegung abweicht, dann wird das Teil beim Bestelllistenexport übergangen. Alternativ könnte man `ignore:False` auch durch `bestellen:True` ersetzen, ohne dass sich am Ergebnis etwas ändert, da sich lediglich die Semantik der Variable ändert.
+
+[nach oben](#deutschsprachige-dokumentation)
 
 ### Bestellnummernübersicht
 Neben den lieferantenspezifischen Bestelllisten wird zusätzlich eine Datei angelegt, die für jedes Bauteil der Stückliste einen Eintrag mit den unter `setup.py/SEO` angegebenen Eigenschaften enthält. So kann sich der Anwender, bspw. durch Nutzung der Standardkonfiguration, eine Übersicht generieren lassen, bei welcher für jedes Bauteil Bestellnummer und Lieferant aufgeführt sind. Somit müssen nicht die Bestelllisten durchsucht werden, um herauszufinden, welches Stücklistenbauteil welche Bestellnummer erhalten hat.
