@@ -42,7 +42,6 @@
 [3_4]:#zusätzliche-Attribute
 [3_5]:#Bestellnummernübersicht
 
-[nach oben](#deutschsprachige-dokumentation)
 
 ## Allgemeines zu dem Werkzeug
 
@@ -290,8 +289,6 @@ Ein Beispiel soll dies verdeutlichen:
 |ref	    |ref      |part     |
 |value      |value    |value    |
 |package    |footprint|package  |
-
-[nach oben](#deutschsprachige-dokumentation)
 
 #### Wichtige Anmerkung:
 Die Variable `settings.py/BOMKW_REG_PROPERTIES []` sollte leer bleiben! Die Eintragung der Eigenschaftsnamen muss unter dem jeweiligen CAD-System erfolgen! Die bereits definierten Systeme für KiCAD und EAGLE sollten das verdeutlichen.
