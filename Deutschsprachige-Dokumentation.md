@@ -1,16 +1,47 @@
 # Deutschsprachige Dokumentation
 
-* Allgemeines zu dem Werkzeug
-  * Was ist Sinn und Zweck dieses Werkzeugs?
-  * Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?
-  * Allgemeine Hinweise zur Notation
-* Aufbau der Bestellnummerndatei
-* Die Stücklistendatei und ihre Abhängigkeit vom CAD-System
-  * [Bestellnummernübersicht][1]
+* [Allgemeines zu dem Werkzeug][1]
+  * [Was ist Sinn und Zweck dieses Werkzeugs?][1_1]
+  * [Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?][1_2]
+  * [Allgemeine Hinweise zur Notation][1_3]
+* [Aufbau der Bestellnummerndatei][2]
+  * [Bedingung an den Dateinamen][2_1]
+  * [Grundstruktur][2_2]
+  * [Der Definitionsbereich][2_3]
+  * [Der Listenbereich][2_4]
+  * [Mehrere Bestellnummern für ein Stücklistenbauteil][2_5]
+  * [Mehr als eine Textdatei pro Bauteilkategorie][2_6]
+  * [Aufbau der Stücklistendatei][2_7]
+  * [Auflösen der Abhängigkeit vom CAD-System][2_8]
+  * [Symbole denen keine Bestellnummer zugeordnet werden soll][2_9]
+* [Anpassung der Benutzeroberfläche][3]
+  * [Standardverzeichnisse][3_1]
+  * [Bauteilkategorien][3_2]
+  * [Lieferanten und deren lieferantenabhängige Bestellliste][3_3]
+  * [zusätzliche Attribute][3_4]
+  * [Bestellnummernübersicht][3_5]
 
-[1]:Bestellnummernübersicht
+[1]:#Allgemeines-zu-dem-Werkzeug
+[1_1]:#Was-ist-Sinn-und-Zweck-dieses-Werkzeugs?
+[1_2]:#Wie-erfolgt-die-Zuordnung-der-Bestellnummern-zu-den-Bauteilen-im-Schaltplan?
+[1_3]:#Allgemeine-Hinweise-zur-Notation
+[2]:#Aufbau-der-Bestellnummerndatei
+[2_1]:#Bedingung-an-den-Dateinamen
+[2_2]:#Grundstruktur
+[2_3]:#Der-Definitionsbereich
+[2_4]:#Der-Listenbereich
+[2_5]:#Mehrere-Bestellnummern-für-ein-Stücklistenbauteil
+[2_6]:#Mehr-als-eine-Textdatei-pro-Bauteilkategorie
+[2_7]:#Aufbau-der-Stücklistendatei
+[2_8]:#Auflösen-der-Abhängigkeit-vom-CAD-System
+[2_9]:#Symbole-denen-keine-Bestellnummer-zugeordnet-werden-soll
+[3]:#Anpassung-der-Benutzeroberfläche
+[3_1]:#Standardverzeichnisse
+[3_2]:#Bauteilkategorien
+[3_3]:#Lieferanten-und-deren-lieferantenabhängige-Bestellliste
+[3_4]:#zusätzliche-Attribute
+[3_5]:#Bestellnummernübersicht
 
-[nach oben](#deutschsprachige-dokumentation)
 ## Allgemeines zu dem Werkzeug
 
 ### Was ist Sinn und Zweck dieses Werkzeugs?
@@ -296,3 +327,5 @@ Standardmäßig enthält das Dict das Attribute `ignore` mit der Vorbelegung Fal
 ### Bestellnummernübersicht
 Neben den lieferantenspezifischen Bestelllisten wird zusätzlich eine Datei angelegt, die für jedes Bauteil der Stückliste einen Eintrag mit den unter `setup.py/SEO` angegebenen Eigenschaften enthält. So kann sich der Anwender, bspw. durch Nutzung der Standardkonfiguration, eine Übersicht generieren lassen, bei welcher für jedes Bauteil Bestellnummer und Lieferant aufgeführt sind. Somit müssen nicht die Bestelllisten durchsucht werden, um herauszufinden, welches Stücklistenbauteil welche Bestellnummer erhalten hat.
 Diese Übersicht enthält aus die Bauteile, die auf Grund der geänderten Attribute (siehe Abschnitt zuvor) nicht in die Bestelllisten exportiert wurden.
+
+[nach oben](#deutschsprachige-dokumentation)
