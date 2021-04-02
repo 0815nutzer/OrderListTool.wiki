@@ -4,6 +4,14 @@
   * [Was ist Sinn und Zweck dieses Werkzeugs?][1_1]
   * [Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?][1_2]
   * [Allgemeine Hinweise zur Notation][1_3]
+* [Anwendung][4]
+  * [Ausführen einer mitgelieferten Beispielstückliste][4_1]
+  * [Ausführen mit mitgeliefertem KiCAD-Projekt][4_2]
+  * [Eigene csv-Stückliste mit eigenen Bestellnummerndateien][4_3]
+* [Die Benutzeroberfläche][5]
+  * [Bedienelemente][5_1]
+  * [Bedeutung der Farben][5_2]
+  * [gruppierte / nicht gruppierte Anzeige][5_3]
 * [Aufbau der Bestellnummerndatei][2]
   * [Bedingung an den Dateinamen][2_1]
   * [Grundstruktur][2_2]
@@ -41,7 +49,14 @@
 [3_3]:#Lieferanten-und-deren-lieferantenabhängige-Bestellliste
 [3_4]:#zusätzliche-Attribute
 [3_5]:#Bestellnummernübersicht
-
+[4]:#Anwendung
+[4_1]:#Ausführen-einer-mitgelieferten-Beispielstückliste
+[4_2]:#Ausführen-mit-mitgeliefertem-KiCAD-Projekt
+[4_3]:#Eigene-csv-Stückliste-mit-eigenen-Bestellnummerndateien
+[5]:#Die-Benutzeroberfläche
+[5_1]:#Bedienelemente
+[5_2]:#Bedeutung-der-Farben
+[5_3]:#gruppierte--nicht-gruppierte-Anzeige
 
 ## Allgemeines zu dem Werkzeug
 
@@ -89,6 +104,76 @@ Die Dateien haben folgende Bedeutung:
 Im Verlauf der Dokumentation werden die Schlüsselwörter immer durch Angabe der Datei, gefolgt vom durch `/` getrennten Variablennamen, gefolgt vom Standardwert in eckigen Klammern, referenziert.
 Die Angabe `definitions.py/DBKW_COMMENT [„#“]` bedeutet demzufolge, dass das Schlüsselwort in der Variable `DBKW_COMMENT` in der Datei `definitions.py` definiert ist und standardmäßig den Wert `#` trägt.
 Im Rahmen der Dokumentation werden für das Bestelllistenwerkzeug die Bezeichnungen „(Bestelllisten)Werkzeug“, „Bestelllistengenerator“ und „Programm“ synonym verwendet, je nachdem, welche Bezeichnung im jeweiligen Fall passender erscheint.
+
+[nach oben](#deutschsprachige-dokumentation)
+
+## Anwendung
+
+### Ausführen einer mitgelieferten Beispielstückliste
+* Start der Anwendung durch Ausführen der `main.py` mit Klick auf `Stückliste` eine der Beispielstücklisten aus dem mitgelieferten Ordner `Example` auswählen
+* mit Klick auf `Bestellnummern` den mitgelieferten Ordner `Partlists` auswählen, `Suche Paare` anklicken
+* gelbe Zeilen anklicken, um unterschiedliche Vorschläge anzeigen zu lassen
+* `generiere Bestelllisten` anklicken
+* Ordner `Examples` öffnen, dort befinden sich dann die erstellten Bestelllisten
+
+[nach oben](#deutschsprachige-dokumentation)
+
+### Ausführen mit mitgeliefertem KiCAD-Projekt
+* das Beispielprojekt im Ordner `Example/FT232_UART_USB` mit KiCAD öffnen
+* den Schaltplan des Projektes öffnen
+* in Eeschema die Schaltfläche `BOM` anklicken
+* mit Klick auf `+` das mitgelieferte BOM-Skript `bom_partlist_csv.py` aus dem Ordner `BOM-Scripts` hinzufügen
+* das hinzugefügte Skript auswählen, in der Befehlszeile „%O“ durch „%O.csv“ ersetzen, damit das Dateiformat auf csv festgelegt wird
+* `Generate` anklicken
+* im Ordner `Example/FT232_UART_USB` befindet sich nun die csv-Datei
+* weiter wie unter [Ausführen einer mitgelieferten Beispielstückliste][4_1] beschrieben
+
+[nach oben](#deutschsprachige-dokumentation)
+
+### Eigene csv-Stückliste mit eigenen Bestellnummerndateien
+* Bestellnummerndateien anlegen (mitgelieferte Dateien können als Vorlage genutzt werden)
+* Stückliste aus Schaltplan erzeugen (für KiCAD siehe „Ausführen mit mitgeliefertem KiCAD-Projekt“)
+* nun weiter wie unter [Ausführen einer mitgelieferten Beispielstückliste][4_1]
+
+[nach oben](#deutschsprachige-dokumentation)
+
+## Die Benutzeroberfläche
+
+### Bedienelemente
+Schaltfläche **Stückliste**: Auswahl der zu verwendenden Stückliste im csv-Format. Für die Systeme KiCAD und EAGLE befinden sich im Ordner `BOM_Scripts` die Skripte, um die Stückliste im erforderlichen Format zu exportieren.
+
+Schaltfläche **Bestellnummern**: Auswahl des Ordners, in welchem die Bestellnummerndateien liegen.
+
+Auswahlliste CAD-System: Aus dieser Liste wird das CAD-System gewählt, von welchem die csv-Stückliste exportiert wurde. In dieser Liste tauchen alle in `settings.py` definierten Systeme auf. Anhand dieser Auswahl erfolgt die unter [Auflösen der Abhängigkeit vom CAD-System][2_8] beschriebene notwendige Anpassung an das CAD-System, mit welchem der Schaltplan erstellt wurde.
+
+Checkbox **Bauteile gruppieren**: Je nach Zustand der Checkbox wird entweder jedes Stücklistenbauteil in einer eigenen Zeile dargestellt (nicht angehakt) oder aber es werden gleiche Stücklistenteile als Gruppe (angehakt – gruppiert) dargestellt. Siehe [gruppierte / nicht gruppierte Anzeige][5_3]!
+
+Schaltfläche **generiere Bestelllisten**: Erstellt anhand der getroffenen Auswahl die lieferantenspezifischen Bestelllisten.
+
+Schaltfläche **gleiche Zuordnung zusammenfassen**: Ein Klick auf diese Schaltfläche fast Gruppen gleicher Stücklistenbauteile (`Value` & `Package`) und gleicher zugeordneter Bauteile zusammen, sofern es zusammenfassbare Gruppen gibt. Siehe [gruppierte / nicht gruppierte Anzeige][5_3]
+
+Schaltfläche **Suche Paare**: Nachdem die Stückliste und der Ordner mit den Bestellnummern gewählt wurde, wird nach Drücken dieser Schaltfläche nach passenden Paaren gesucht. 
+
+Schaltfläche **Schließen**: Beendet die Anwendung
+
+[nach oben](#deutschsprachige-dokumentation)
+
+### Bedeutung der Farben
+* grüne Zeile: Es wurde nur exakt ein zum Stücklistenbauteil passendes Teil in den Bestellnummerndateien gefunden.
+* gelbe Zeile: Es wurden mehrere zu dem Stücklistenbauteil passende Teile in den Bestellnummerndateien gefunden. Klicken auf den gelben Bereich öffnet eine Liste mit allen gefundenen Teilen.
+* rotes Attribut: Hinweis, dass die Auswahl des Attributes für ein Teil der Gruppe vom angezeigten Zustand abweicht. Einzeltteildarstellung (Haken bei Bauteile gruppieren entfernen) wählen, um die Attribute der einzelnen Teile anzuzeigen
+
+[nach oben](#deutschsprachige-dokumentation)
+
+### gruppierte / nicht gruppierte Anzeige
+In der nicht gruppierten Darstellung (kein Haken gesetzt) wird jedes Stücklistenteil mit dem entsprechend zugeordneten Bauteil aus den Bestellnummerndateien in einer eigenen Zeile dargestellt. In dieser Darstellung kann die Zuordnung zu jedem Stücklistenteil angepasst werden. 
+In der gruppierten Darstellungen (Haken gesetzt) werden gleiche Teile zusammengefasst. „Gleiche Teile“ im Sinne der Gruppierung sind Stücklistenbauteile mit gleichem Wert in den Eigenschaften „Bauteilwert“ `Value` und „Gehäuse“ `Package`, sowie dem gleichen zugeordneten Bauteil aus den Bestellnummerndateien. Werden Änderungen in dieser Darstellungsform vorgenommen, so gelten diese für alle Teile der Gruppe. 
+Das reine Umschalten zwischen gruppierter und nicht gruppierter Darstellung beeinflusst die Attribute bzw. Bauteilzuordnungen nicht.
+Wird für ein einzelnes Teil, welches zuvor in der gruppierten Darstellung einer Gruppe angehörte, in der Einzelteildarstellung das zugeordnete, zu bestellende Teil angepasst, sodass es von den anderen Teilen der Gruppe abweicht, so wird dieses Teil beim erneuten Gruppieren aus der vorherigen Gruppe ausgruppiert, und in eine eigene oder andere passende Gruppe verschoben.
+Wird in der Einzelteildarstellung jedoch nur ein Attribut geändert (Checkbox) so führt dies nicht zur Ausgruppierung.
+Durch mehrfaches Anpassen der Zuordnungen und daraus resultierendem Ausgruppieren gefolgt von weiteren Zuordnungsänderungen kann es dazu kommen, dass es mehrere Gruppen gleicher Stücklistenbauteile und gleich zugeordneter Bauteile aus den Bestellnummerndateien gibt. Mit der Schaltfläche „gleiche Zuordnungen zusammenfassen“ können diese Gruppen wieder vereinigt werden.
+Ein Beispiel soll der Verdeutlichung dienen:
+In der Stückliste gibt es fünf gleiche Widerstände R1 – R5. Die Paarsuche liefert aus den Bestellnummerndateien die beiden passenden Teile T1 und T2. Standardmäßig würde somit den Teilen R1 – R5 der Gruppe die Bestellnummer T1 zugeordnet. Nun entscheidet sich der Nutzer in der Einzelteilzuordnung, die vorgegebene Zuordnung T1 für R5 auf T2 zu ändern. Wählt der Nutzer nun wieder die gruppierte Darstellung, so sieht er zwei Gruppen, nämlich R1 – R4 mit der Zuordnung T1 sowie die zweite „Gruppe“ bestehend aus R5 mit der Zuordnung T2. Zu späterer Zeit entscheidet sich der Nutzer nun, auch der Gruppe R1-R4 das Teil T2 zuzuweisen. Somit haben nun beide Gruppen die gleiche Zuweisung. Durch einen Klick auf die Schaltfläche „gleiche Zuordnungen zusammenfassen“ würden diese beiden Gruppen nun wieder zu einer Gruppe R1 – R5 mit der Zuweisung T2 zusammengefasst werden.
 
 [nach oben](#deutschsprachige-dokumentation)
 
