@@ -2,6 +2,7 @@
 
 * [Allgemeines zu dem Werkzeug][1]
   * [Was ist Sinn und Zweck dieses Werkzeugs?][1_1]
+  * [Welche Voraussetzungen werden benötigt?][1_4]
   * [Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?][1_2]
   * [Allgemeine Hinweise zur Notation][1_3]
 * [Anwendung][4]
@@ -33,6 +34,7 @@
 [1_1]:#Was-ist-Sinn-und-Zweck-dieses-Werkzeugs
 [1_2]:#Wie-erfolgt-die-Zuordnung-der-Bestellnummern-zu-den-Bauteilen-im-Schaltplan
 [1_3]:#Allgemeine-Hinweise-zur-Notation
+[1_4]:#Welche-Voraussetzungen-werden-benötigt
 [2]:#Aufbau-der-Bestellnummerndatei
 [2_1]:#Bedingung-an-den-Dateinamen
 [2_2]:#Grundstruktur
@@ -73,9 +75,15 @@ Wenn man mind. eine der zuvor genannten Fragen mit „Ja“ beantworten kann, da
 
 [nach oben](#deutschsprachige-dokumentation)
 
+### Welche Voraussetzungen werden benötigt?
+Dieses Programm ist eine Python3-Anwendung. Um es zu verwenden, muss [Python3](https://www.python.org/) installiert sein.
+Nachdem Python3 installiert wurde, muss nur die `main.py `ausgeführt werden.
+
+[nach oben](#deutschsprachige-dokumentation)
+
 ### Wie erfolgt die Zuordnung der Bestellnummern zu den Bauteilen im Schaltplan?
 Aus dem Schaltplan wird eine Stückliste im csv-Format exportiert. Für die CAD-Systeme „KiCAD“ und „EAGLE“ sind entsprechende BOM_Skripte enthalten, für andere CAD-Systeme sind diese (selbst) zu entwickeln.
-Für die Funktionsweise des Programms werden folgende Eigenschaften aus der Stückliste benötigt (je nach CAD-System heißen diese unterschiedlich, für Details siehe entspr. Abschnitt in der Doku):
+Für die Funktionsweise des Programms werden folgende Eigenschaften aus der Stückliste benötigt (je nach CAD-System heißen diese unterschiedlich, für Details siehe [Auflösen der Abhängigkeit vom CAD-System][2_8]):
 * „Ref“: Referenz bzw. Name des Bauteils im Schaltplan. Bsp.:
   * R101
   * C58
@@ -88,7 +96,7 @@ Für die Funktionsweise des Programms werden folgende Eigenschaften aus der Stü
   * SOIC8
 
 Auf Basis dieser drei Angaben des Stücklistenbauteils wird nun versucht, aus einer Liste mit bekannten Bestellnummern alle passenden Einträge zu finden, welche zu dem Stücklistenbauteil passen. Wird in der Liste mit den Bestellnummern mehr als ein Eintrag gefunden, so kann der Anwender nachher zwischen diesen auswählen.
-Um die Auswahl möglichst weit einzuschränken, können dem Bauteil im Schaltplan weitere Informationen hinzugefügt werden. Dazu wird die „Value“-Eigenschaft entsprechend erweitert (für Details siehe Doku).
+Um die Auswahl möglichst weit einzuschränken, können dem Bauteil im Schaltplan weitere Informationen hinzugefügt werden. Dazu wird die „Value“-Eigenschaft entsprechend erweitert (für Details siehe [Aufbau der Bestellnummerndatei][2]).
 Damit die Bestellnummern jedoch richtig zugeordnet werden können, müssen auch die Bestellnummern Informationen über das entsprechende, zu dieser Bestellnummer gehörende Bauteil, enthalten. Dies wird durch entsprechend formatierte Listen erreicht.
 
 [nach oben](#deutschsprachige-dokumentation)
