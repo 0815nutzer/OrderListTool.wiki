@@ -352,6 +352,7 @@ Die Stücklistendatei (BOM) dient als Schnittstelle zwischen dem CAD-System, mit
 Für das Programm sind zwei Bereiche der Stückliste entscheidend:
 * der Abschnitt, in welchem die Namen Bauteileigenschaften definiert sind (Header)
 * der Abschnitt, in dem die Stücklistenbauteile definiert sind
+
 Beide Bereiche werden durch entsprechende Schlüsselwörter eingeleitet und beendet. Alles, was außerhalb dieser beiden Bereiche steht, wird ignoriert.
 Der erste Bereich mit den Eigenschaftsnamen (Header) wird mit dem Schlüsselwort `definitions.py/BOMKW_DEFINE_PROPERTIES [„DEFINE_PROPERTIES“]` eingeleitet und mit dem Schlüsselwort `definitions.py/BOMKW_DEFINE_END [„EDDEFINE“]` beendet. Für den zweiten Bereich mit den Bauteildefinitionen verhält es sich äquivalent, nur dass der Bereich das Einleitungsschlüsselwort `definitions.py/BOMKW_DEFINE_DATA [„DEFINE_DATA“]` besitzt.
 An dieser Stelle ein Beispiel, welches aus einem KiCAD-Schaltplan mit Hilfe des mitgelieferten BOM-Skripts erzeugt wurde:
