@@ -230,6 +230,7 @@ ORDNUM:STRING
 DISTRIBUTOR:STRING
 POWER:NUMBER_MIN:W:0.125
 TOLERANCE:NUMBER_MAX:%:10
+MANNUM:STRING
 COMMENT:STRING
 # entry properties
 VALUE;ORDNUM;COMMENT
@@ -245,6 +246,7 @@ In dem Beispiel ist folgendes zu erkennen:
   * DISTRIBUTOR → Lieferant, für welchen die Bestellnummer gilt
   * POWER → Verlustleistung des Widerstandes, Symbol: W, Standardwert: 0.125(W)
   * TOLERANCE → Bauteiltoleranz, Symbol: %, Standardwert: 10(%)
+  * MANNUM → Herstellernummer, Herstellerbezeichnung des Bauteils
   * COMMENT → Kommentar zum Bauteil, z.B. Mindestbestellmenge o.Ä.
 * ein Eintrag zur Definition eines Datenbankbauteils besteht aus den Eigenschaften
   * VALUE
@@ -290,15 +292,15 @@ TOLERANCE:10
 PACKAGE:0603
 
 VOLTAGE:16
-1u;1650837;KEMET 10+
+1u;1650837;C0603C105K4RACTU;KEMET 10+
 
 VOLTAGE:25
-330n;2627440;MULTICOMP PRO 10+
+330n;2627440;MC0603B334K250CT;MULTICOMP PRO 10+
 
 VOLTAGE:50
-10n;2581043;KEMET 10+
-56n;1865538;KEMET 10+
-100n;2581046;KEMET 10+
+10n;2581043;C0603C103M5RACTU;KEMET 10+
+56n;1865538;C0603C563K5RACTU;KEMET 10+
+100n;2581046;C0603C104M5RACTU;KEMET 10+
 ```
 
 * die ersten 9 Zeilen haben folgende Bedeutung:
@@ -309,11 +311,13 @@ VOLTAGE:50
 * in Zeile 10 folgt nun die Definition des ersten Datenbankbauteils (hier ein Kondensator)
   * Kapazität: 1u
   * Bestellnummer: 1620837
+  * Herstellerbezeichnung: C0603C105K4RACTU
   * Kommentar: KEMET 10+ (→ Hersteller Kemet, Mindestmenge 10 St.)
 * Zeile 12 ändert die Eigenschaft der Spannungsfestigkeit aller nachfolgenden Teile auf 25V
 * in Zeile 13 folgt die Definition des zweiten Teils
   * Kapazität: 330n
   * Bestellnummer: 2627440
+  * Herstellerbezeichnung: MC0603B334K250CT
   * Kommentar: MULTICOMP PRO 10+
 * usw.
 
@@ -324,11 +328,12 @@ Durch dieses kurze Beispiel werden in Summe 5 Kondensatoren unterschiedl. Spannu
 
 ### Mehrere Bestellnummern für ein Stücklistenbauteil
 Gelegentlich kann es notwendig sein, dass zu einem Teil im Schaltplan bzw. der Stückliste mehrere Komponenten bestellt werden müssen. Darunter fallen bspw. Steckverbinder, wo oftmals das Gegenstück zum Platinenbauteil benötigt wird oder aber Komponenten, zu denen zusätzlich Montagematerial benötigt wird, wie es bspw. bei an Gehäuse befestigten Komponenten der Fall sein kann.
-In einem Solchen Fall enthält die Zeile der Teildefinition alle notwendigen Bestellnummern, die mit Hilfe des Trennzeichens `definitions.py/DBKW_SEPARATOR_ORDNUM [„&“]` verknüpft werden.
+In einem Solchen Fall enthält die Zeile der Teildefinition alle notwendigen Bestellnummern, die mit Hilfe des Trennzeichens `definitions.py/DBKW_SEPARATOR_ORDNUM [„&“]` verknüpft werden. Bei der Herstellernummer widerum wird lediglich immer nur das Teil angegeben, welches auf die Platine gelötet wird, da für den fertiger nur die Bauteile von Interesse sind, welche auf die Platine gelötet werden.
 Als Beispiel hierfür diene eine Stecker-Buchse-Kombination:
 ```
-PSS_254_8G;PSS 254/8G & PSK 254/8W;Stecker & Buchse
+PSS_254_8G;PSS 254/8G & PSK 254/8W;22272081;PSK Stecker gerade + Buchse
 ```
+Hinweis: An dieser Stelle muss unterschieden werden, für welchen Zweck das Bestelllistenwerkzeug genutzt werden soll. Geht es um die Erstellung einer Bestellliste für eine selbst zu lötende Platine, so sind die Bestellnummer(n) und der Lieferant entscheidend. Soll hingegen eine Platine inkl. Bestückung bei einem Lieferanten geordert werden, so interessiert in diesem Fall die Herstellernummer. Für den Fertiger sind nur die zu montierenden Bauteile und deren Herstellerbezeichnung von Interesse, nicht die Bestellnummer und der Lieferant, da die meisten Fertiger eigene Lieferanten haben. Aus diesem Grund wird auch immer nur eine Herstellernummer angegeben!
 
 [nach oben](#deutschsprachige-dokumentation)
 
