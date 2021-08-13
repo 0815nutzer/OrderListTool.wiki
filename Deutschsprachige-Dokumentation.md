@@ -18,6 +18,7 @@
   * [Grundstruktur][2_2]
   * [Der Definitionsbereich][2_3]
   * [Der Listenbereich][2_4]
+  * [zulässige Einheitenprefixe][2_4b]
   * [Mehrere Bestellnummern für ein Stücklistenbauteil][2_5]
   * [Mehr als eine Textdatei pro Bauteilkategorie][2_6]
   * [Aufbau der Stücklistendatei][2_7]
@@ -40,6 +41,7 @@
 [2_2]:#Grundstruktur
 [2_3]:#Der-Definitionsbereich
 [2_4]:#Der-Listenbereich
+[2_4b]:#zulässige-Einheitenprefixe
 [2_5]:#Mehrere-Bestellnummern-für-ein-Stücklistenbauteil
 [2_6]:#Mehr-als-eine-Textdatei-pro-Bauteilkategorie
 [2_7]:#Aufbau-der-Stücklistendatei
@@ -326,6 +328,33 @@ VOLTAGE:50
 Die Eigenschaften, welche durch eine Teiledefinition beeinflusst werden, wurden im Definitionsbereich in der letzten Zeile definiert!
 Durch dieses kurze Beispiel werden in Summe 5 Kondensatoren unterschiedl. Spannungsfestigkeit und Kapazität definiert, ohne das dabei bestimmte Eigenschaften wie. bspw. der Lieferant, in jeder Teiledefinition enthalten sein musste.
 
+[nach oben](#deutschsprachige-dokumentation)
+
+### zulässige Einheitenprefixe
+Nachfolgend sind alle in den Bestellnummerndateien verwendbare Prefixe aufgeführt. Wird kein Prefix benötigt, kann stattdessen das Einheitensymbol verwendet werden (z.B. 120R für einen 120Ohm-Widerstand). Das Einheitensymbol darf jedoch nicht als Ersatz für das Dezimaltrennzeichen verwendet werden, der Einheitenprefix hingegen doch! Wird ein Einheitenprefix verwendet, sollte das Einheitensmybol nicht verwendet werden.
+
+Falsch: 4R7, 1.8kR, 1kR8
+Richtig: 4.7R oder 4700m (Milliohm), 1.8k oder 1k8
+
+Bei der Suche nach passenden Bauteilen werden aus der Zeichenkette, welche den Bauteilwert representiert (z.B. 120R), alle Zeichen entfernt, die werder eine der Ziffern 0-9, ein (Dezimal)Punkt oder eine der aufgeführten zulässigen Einheitenprefixe sind. D.h. der Bauteilwert 47R wird genauso wie 4R7 als 47 interpretiert! Deshalb sollte das Einheitensymbol nicht als Dezimaltrennzeichen verwendet werden. Der Widerstandswert 1k8 hingegen wird, da k als Prefix definiert ist, korrekt ausgewertet.
+
+Einheitenprefix und dessen Faktor
+* P   - peta    - 1.000.000.000.000.000
+* T   - tera    - 1.000.000.000.000
+* G   - giga    - 1.000.000.000
+* M   - mega    - 1.000.000
+* Meg - mega    - 1.000.000
+* k   - kilo    - 1.000
+* h   - hekto   - 100
+* da  - deka    - 10
+* d   - dezi    - 1/10
+* c   - centi   - 1/100
+* m   - milli   - 1/1.000
+* µ   - micro   - 1/1.000.000
+* u   - micro   - 1/1.000.000
+* n   - nano    - 1/1.000.000.000
+* p   - pico    - 1/1.000.000.000.000
+* f   - femto   - 1/1.000.000.000.000.000
 [nach oben](#deutschsprachige-dokumentation)
 
 ### Mehrere Bestellnummern für ein Stücklistenbauteil
