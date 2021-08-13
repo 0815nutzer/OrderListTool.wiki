@@ -77,7 +77,9 @@ Wenn man mind. eine der zuvor genannten Fragen mit „Ja“ beantworten kann, da
 
 ### Welche Voraussetzungen werden benötigt?
 Dieses Programm ist eine Python3-Anwendung. Um es zu verwenden, muss [Python3](https://www.python.org/) installiert sein.
-Nachdem Python3 installiert wurde, muss nur die `main.py `ausgeführt werden.
+Darüber hinaus wird `python3-pyqt5` für die grafische Benutzeroberfläche benötigt.
+
+Nachdem beides installiert wurde, muss nur die `main.py `ausgeführt werden.
 
 [nach oben](#deutschsprachige-dokumentation)
 
